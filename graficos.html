@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAFICOS </title>
+    <style>
+        body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; background-color: #f0f2f5; }
+        .exercise-container { background: white; padding: 20px; margin: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); width: 80%; max-width: 600px; }
+        h2 { border-bottom: 2px solid #333; padding-bottom: 5px; color: #333; }
+        
+        /* Estilos Ejercicio 1 */
+        #bar-container { display: flex; align-items: flex-end; height: 150px; gap: 10px; border-bottom: 2px solid #000; padding: 10px; }
+        .bar { width: 50px; background: #3498db; transition: height 0.5s ease; }
+
+        /* Estilos Ejercicio 2 y 3 */
+        canvas { border: 1px solid #ccc; background: #fff; display: block; margin: 0 auto; }
+    </style>
+</head>
+<body>
+
+    <h1>Tarea de Computación Gráfica</h1>
+
+    <div class="exercise-container">
+        <h2>Ejercicio 1: Gráfico de Barras Dinámico</h2>
+        <div id="bar-container">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+        </div>
+    </div>
+
+    <div class="exercise-container">
+        <h2>Ejercicio 2: Gráfico de Puntos en Movimiento</h2>
+        <canvas id="canvasPuntos" width="500" height="200"></canvas>
+    </div>
+
+    <div class="exercise-container">
+        <h2>Ejercicio 3: Curva Dinámica Coseno</h2>
+        <canvas id="canvasCoseno" width="500" height="200"></canvas>
+    </div>
+
+    <script>
+        // --- LÓGICA EJERCICIO 1: BARRAS ---
+        const bars = document.querySelectorAll('.bar');
+        function updateBars() {
+            bars.forEach(bar => {
+                // Valores aleatorios entre 10 y 100 [cite: 13]
+                const randomValue = Math.floor(Math.random() * 91) + 10;
+                bar.style.height = randomValue + "%"; // Actualización visual [cite: 8, 14]
+            });
+        }
+        setInterval(updateBars, 1000); // Actualizar cada segundo [cite: 2, 9]
+
+        // --- LÓGICA EJERCICIO 2: PUNTOS ---
+        const cvsPuntos = document.getElementById('canvasPuntos');
+        const ctxPuntos = cvsPuntos.getContext('2d');
+        let puntos = [];
+        // Inicializar 5 puntos [cite: 20, 26]
+        for(let i=0; i<5; i++) {
+            puntos.push({ x: Math.random() * cvsPuntos.width, y: Math.random() * cvsPuntos.height });
+        }
+        function drawPoints() {
+            ctxPuntos.clearRect(0, 0, cvsPuntos.width, cvsPuntos.height); // Borrar posición anterior [cite: 22, 29]
+            ctxPuntos.fillStyle = "#e74c3c";
+            puntos.forEach(p => {
+                ctxPuntos.beginPath();
+                ctxPuntos.arc(p.x, p.y, 6, 0, Math.PI * 2);
+                ctxPuntos.fill();
+                // Nuevas coordenadas aleatorias cada segundo [cite: 21, 27]
+                p.x = Math.random() * cvsPuntos.width;
+                p.y = Math.random() * cvsPuntos.height;
+            });
+        }
+        setInterval(drawPoints, 1000); // [cite: 27]
+
+        // --- LÓGICA EJERCICIO 3: CURVA COSENO ---
+        const cvsCos = document.getElementById('canvasCoseno');
+        const ctxCos = cvsCos.getContext('2d');
+        let offset = 0; // Para simular movimiento [cite: 35]
+
+        function drawCosine() {
+            ctxCos.clearRect(0, 0, cvsCos.width, cvsCos.height); // [cite: 38]
+            ctxCos.beginPath();
+            ctxCos.strokeStyle = "#2ecc71";
+            ctxCos.lineWidth = 2;
+
+            for (let x = 0; x < cvsCos.width; x++) {
+                // Calcular puntos y = cos(x) [cite: 34, 41]
+                const y = Math.cos((x + offset) * 0.05) * 60 + (cvsCos.height / 2);
+                if (x === 0) ctxCos.moveTo(x, y);
+                else ctxCos.lineTo(x, y); // Dibujar curva usando líneas [cite: 42]
+            }
+            ctxCos.stroke();
+            offset += 5; // Cambiar variable para el movimiento [cite: 44]
+        }
+        setInterval(drawCosine, 1000); // Actualizar cada segundo [cite: 31, 43]
+    </script>
+</body>
+</html>
